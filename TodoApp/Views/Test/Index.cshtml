@@ -1,0 +1,40 @@
+@model IEnumerable<TodoApp.Models.TodoItem>
+
+@{
+    ViewData["Title"] = "Test Page";
+}
+
+<div class="container">
+    <h1>Test Page</h1>
+    
+    @if (ViewBag.Message != null)
+    {
+        <div class="alert alert-success">@ViewBag.Message</div>
+    }
+    
+    @if (ViewBag.Error != null)
+    {
+        <div class="alert alert-danger">@ViewBag.Error</div>
+    }
+    
+    @if (ViewBag.TodoCount != null)
+    {
+        <p>Total todos in database: @ViewBag.TodoCount</p>
+    }
+    
+    @if (Model != null)
+    {
+        <h3>All Todos:</h3>
+        <ul>
+            @foreach (var todo in Model)
+            {
+                <li>
+                    <strong>@todo.Title</strong> - @todo.Description 
+                    (Priority: @todo.Priority, Completed: @todo.IsCompleted)
+                </li>
+            }
+        </ul>
+    }
+    
+    <a href="/Todo" class="btn btn-primary">Back to Main App</a>
+</div>
